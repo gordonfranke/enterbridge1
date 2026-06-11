@@ -1,7 +1,21 @@
 <h1>Products</h1>
+
+@if(productsResponse?.hasPreviousPage) {
+    <input type="button" (click)="gotoPrev()" value="Prev" />
+} @else {
+    <input type="button" disabled value="Prev" />
+}
+@if(productsResponse?.hasNextPage) {
+    <input type="button" (click)="gotoNext()" value="Next" />
+} @else {
+    <input type="button" disabled value="Next" />
+}
+
+
 <ul>
 @for(product of productsResponse?.items; track product.id) {
-    <li>{{ product.name }} ({{ product.sku }}): {{ product.description }}</li>
+    <li><div>{{ product.name }} ({{ product.sku }}): {{ product.description }} ({{ product.category }})</div>
+        <div class="actions"><a href='/product/{{ product.id }}'>View Details</a> or <input type="button" value="Add to Cart" (click)="addToCart(product.id)" /></div></li>
 } @empty {
     @if (productsResponse) {
         <li>No products returned. </li>

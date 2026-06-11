@@ -1,0 +1,25 @@
+<h1>{{ product.name }}</h1>
+<div>{{ product.sku }}</div>
+<div>{{ product.category }}</div>
+<div>{{ product.description }}</div>
+
+<h2>Price History</h2>
+@if(pricesResponse?.hasPreviousPage) {
+    <input type="button" (click)="gotoPrev()" value="Prev" />
+} @else {
+    <input type="button" disabled value="Prev" />
+}
+@if(pricesResponse?.hasNextPage) {
+    <input type="button" (click)="gotoNext()" value="Next" />
+} @else {
+    <input type="button" disabled value="Next" />
+}
+
+
+@for(price of pricesResponse?.items; track price.id) {
+    <div>{{ price.dateTime | date: 'yyyy-MM-dd' }}: ${{ price.amount }} ({{ price.unitOfMeasure }})</div>
+} @empty {
+    @if (pricesResponse) {
+        <div>No prices returned. </div>
+    }
+}
