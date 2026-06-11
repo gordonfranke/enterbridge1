@@ -1,0 +1,10 @@
+<h1>Products</h1>
+<ul>
+@for(product of productsResponse?.items; track product.id) {
+    <li>{{ product.name }} ({{ product.sku }}): {{ product.description }}</li>
+} @empty {
+    @if (productsResponse) {
+        <li>No products returned. </li>
+    }
+}
+</ul>

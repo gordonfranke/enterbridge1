@@ -1,0 +1,18 @@
+<div class="eb-parent">
+
+    <div>
+        @if(showUserLogin) {
+            <div>Welcome!</div>
+            <div>Enter User Name</div>
+            <div>
+                <input type="text" [formControl]="userNameInput" id="userName" /><input type="button" value="'Login'" (click)="saveUserName()" />
+            </div>
+        } @else {
+            <div>Welcome {{ globalService.userName }}!</div>
+            <div>
+                <a href="/products">Browse Products</a> or View Orders
+            </div>
+        }
+    </div>
+
+</div>
